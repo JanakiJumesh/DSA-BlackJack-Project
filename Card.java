@@ -1,7 +1,7 @@
 /**Card() - constructor with name and points
 getName()
 getPoints() **/
-Public class Card(){
+Public class Card {
 
 public String getName()
 {
