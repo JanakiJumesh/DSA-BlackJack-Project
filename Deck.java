@@ -13,9 +13,9 @@ import java.util.Collections;
 
 Public class Deck(){
 
-       /**
-       Deck construnctor that creates 52 card objects and shuffles them all
-       **/
+       private Stack<card> cardDeck;
+       
+       //Deck construnctor that creates 52 card objects and shuffles them all
        public Deck(){
               Stack<Card> cardDeck = new Stack<>();
               
