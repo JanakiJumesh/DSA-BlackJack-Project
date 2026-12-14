@@ -8,12 +8,93 @@ one() → 1 point (4 of a kind)
 Create a new stack and add all new card objects to it!
 GetCard() → polls last card
 **/
+import java.util.Stack;
+import java.util.Collections;
 
-public Deck(){
-       //create 52 cards and then adds them to a stack
-       // shuffles all the cards in the stack
-}
+Public class Deck(){
 
-public Card getCard(){
-      //polls first card in stack
+       private Stack<card> cardDeck;
+       
+       //Deck construnctor that creates 52 card objects and shuffles them all
+       public Deck(){
+              Stack<Card> cardDeck = new Stack<>();
+              
+              cardDeck.push(new Card("King", 12));
+              cardDeck.push(new Card("King", 12));
+              cardDeck.push(new Card("King", 12));
+              cardDeck.push(new Card("King", 12));
+
+              cardDeck.push(new Card("Queen", 12));
+              cardDeck.push(new Card("Queen", 12));
+              cardDeck.push(new Card("Queen", 12));
+              cardDeck.push(new Card("Queen", 12));
+
+              cardDeck.push(new Card("Jack", 12));
+              cardDeck.push(new Card("Jack", 12));
+              cardDeck.push(new Card("Jack", 12));
+              cardDeck.push(new Card("Jack", 12));
+
+              cardDeck.push(new Card("Ten", 10));
+              cardDeck.push(new Card("Ten", 10));
+              cardDeck.push(new Card("Ten", 10));
+              cardDeck.push(new Card("Ten", 10));
+
+              cardDeck.push(new Card("Nine", 9));
+              cardDeck.push(new Card("Nine", 9));
+              cardDeck.push(new Card("Nine", 9));
+              cardDeck.push(new Card("Nine", 9));
+
+              cardDeck.push(new Card("Eight", 8));
+              cardDeck.push(new Card("Eight", 8));
+              cardDeck.push(new Card("Eight", 8));
+              cardDeck.push(new Card("Eight", 8));
+
+              cardDeck.push(new Card("Seven", 7));
+              cardDeck.push(new Card("Seven", 7));
+              cardDeck.push(new Card("Seven", 7));
+              cardDeck.push(new Card("Seven", 7));
+
+              cardDeck.push(new Card("Six", 6));
+              cardDeck.push(new Card("Six", 6));
+              cardDeck.push(new Card("Six", 6));
+              cardDeck.push(new Card("Six", 6));
+
+              cardDeck.push(new Card("Five", 5));
+              cardDeck.push(new Card("Five", 5));
+              cardDeck.push(new Card("Five", 5));
+              cardDeck.push(new Card("Five", 5));
+
+              cardDeck.push(new Card("Four", 4));
+              cardDeck.push(new Card("Four", 4));
+              cardDeck.push(new Card("Four", 4));
+              cardDeck.push(new Card("Four", 4));
+
+              cardDeck.push(new Card("Three", 3));
+              cardDeck.push(new Card("Three", 3));
+              cardDeck.push(new Card("Three", 3));
+              cardDeck.push(new Card("Three", 3));
+
+              cardDeck.push(new Card("Two", 2));
+              cardDeck.push(new Card("Two", 2));
+              cardDeck.push(new Card("Two", 2));
+              cardDeck.push(new Card("Two", 2));
+
+              cardDeck.push(new Card("One", 1));
+              cardDeck.push(new Card("One", 1));
+              cardDeck.push(new Card("One", 1));
+              cardDeck.push(new Card("One", 1));
+
+              cardDeck.push(new Card("Ace", 11));
+              cardDeck.push(new Card("Ace", 11));
+              cardDeck.push(new Card("Ace", 11));
+              cardDeck.push(new Card("Ace", 11));
+
+              Collections.shuffle(cardDeck);
+              
+       }
+
+       //polls first card in stack
+       public Card getCard(){
+              return cardDeck.pop();
+       }
 }
