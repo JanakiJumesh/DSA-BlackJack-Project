@@ -11,13 +11,13 @@ GetCard() → polls last card
 import java.util.Stack;
 import java.util.Collections;
 
-Public class Deck(){
+public class Deck{
 
-       private Stack<card> cardDeck;
+       private Stack<Card> cardDeck;
        
        //Deck construnctor that creates 52 card objects and shuffles them all
        public Deck(){
-              Stack<Card> cardDeck = new Stack<>();
+              cardDeck = new Stack<>();
               
               cardDeck.push(new Card("King", 12));
               cardDeck.push(new Card("King", 12));

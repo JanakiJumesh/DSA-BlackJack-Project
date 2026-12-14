@@ -1,0 +1,84 @@
+import java.util.Scanner;
+
+/** Public class Game():
+Scanner
+in blackjack, the order is specific: card dealt to player, card dealt to dealer, card dealt to player, card dealt to dealer
+call getSecondCard()
+call hit() / stay() whenever player wishes so
+  */
+
+
+public class Game
+{
+    public static void main(String[] args)
+    {
+        Scanner scanner = new Scanner(System.in);
+        Dealer yourDealer = new Dealer();
+        Player player = new Player();
+
+        Deck gameDeck = new Deck();
+
+        yourDealer.dealerHit(gameDeck);
+        yourDealer.dealerHit(gameDeck);
+        player.hit(gameDeck);
+        player.hit(gameDeck);
+
+        String dealerSecondCard = yourDealer.getSecondCard();
+
+        System.out.println("Welcome to Blackjack!");
+        System.out.println("Your first 2 cards have been dealt. You have " + player.pointTotalPlayer() + " points.");
+        System.out.println("Dealer second card is " + dealerSecondCard);
+
+        Boolean gamePlay = true;
+        while(gamePlay)
+        {
+            if(player.pointTotalPlayer() == 21)
+            {
+                System.out.println("You are exactly 21 points!");
+                break;
+            }
+            if(player.pointTotalPlayer() > 21)
+            {
+                System.out.println("Your points have crossed 21.");
+                break;
+            }
+            System.out.println("Would you like to hit or stay? (have to type exact format hit or stay)");
+            String userInput = scanner.nextLine();
+
+            if(userInput.equals("hit"))
+            {
+                player.hit(gameDeck);
+                System.out.println("You now have " + player.pointTotalPlayer());
+            }
+            if (yourDealer.getFinalCount() < 17){
+                yourDealer.dealerHit(gameDeck);
+            }
+            if (userInput.equals("stay")){
+                while (yourDealer.getFinalCount() < 17){
+                    yourDealer.dealerHit(gameDeck);
+                }
+                gamePlay = false;
+            }
+        }
+
+        int playerPoints = player.pointTotalPlayer();
+        if (player.aceCheck()){
+            System.out.println("You have an ace! Would you like it to count as 1 or 11?");
+            String aceChoice = scanner.nextLine();
+            if (aceChoice.equals("1")){
+                playerPoints -= 10;
+            }
+        }
+
+        if(playerPoints <= 21 && ((playerPoints >= yourDealer.getFinalCount()) || yourDealer.getFinalCount() > 21))
+        {
+            System.out.println("YOU WIN!!");
+        }
+        else{
+            System.out.println("You lost :(");
+        }
+
+        System.out.println("Your points: " + playerPoints);
+        System.out.println("Dealer points: "+ yourDealer.getFinalCount());
+    }
+}
