@@ -13,7 +13,7 @@ public class Player (){
 	}
 	
 	//calls getcard and adds
-	public void hit(){
+	public void hit(Deck gameDeck){
         Card newCard = gameDeck.getCard();
 		playerCards.add(newCard);
 	}
