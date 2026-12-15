@@ -16,12 +16,16 @@ public class Dealer
 
 	public Dealer()
 	{
-		//TODO: initialize arraylist to 0 which will store the dealer’s cards
 		dealerCards = new ArrayList <>();
 	}
+
+	/**
+	* Gets the sum of all the card points by looping through the Dealer's arraylist
+	*
+	* @return the final sum of all the points
+	*/
 	public int getFinalCount ()
 	{
-		//TODO return count of dealer by looping through dealerPoints
 		int sum = 0;
 		for(Card card: dealerCards)
 		{
@@ -30,17 +34,23 @@ public class Dealer
 		return sum;
 	}
 
+	/**
+	* Retrieves the second card (index 1) in the Dealer's arraylist
+	* @return the name of the Card Object in index 1 of the Dealer's arraylist
+	*/
 	public String getSecondCard ()
 	{
-		//TODO: gets card form index 1 in dealer arraylist and gets card and index 1.
-		Card newCard =  dealerCards.get(1); //string with card name and points
+		Card newCard =  dealerCards.get(1); 
 		return newCard.getName();
 	}
 
+	/**
+	* Adds a card to the dealer's arraylist (hitting)
+	* @param the deck of cards being played with
+	* @return true if dealer hits, false if not
+	*/
 	public Boolean dealerHit(Deck gameDeck)
 	{
-		//TODO: adds another card to the dealer arraylist by calling getCard only if the total count in the arraylist is less than 17. Otherwise stay
-		// returns true if dealer takes another card and false if the dealer is over 17 already
 		if(getFinalCount() < 17)
 		{
 			Card newCard = gameDeck.getCard();
