@@ -1,12 +1,7 @@
-/***Public class Deck():
-Instance Variable: deck
-Deck() → stack : constructor that makes all the card
-ace counts towards 11 points in the beginning, but when the player’s value reaches over 21 after a hit, its value drops to 1. 
-King, Queen, Jack() → 10 points (12 of a kind)
-one() → 1 point (4 of a kind)
-… continued 
-Create a new stack and add all new card objects to it!
-GetCard() → polls last card
+/**
+Public class Deck():
+Constuctor: creates a complete deck, shuffles
+getCard Method: allows for cards to leave the deck
 **/
 import java.util.Stack;
 import java.util.Collections;
@@ -15,7 +10,10 @@ public class Deck{
 
        private Stack<Card> cardDeck;
        
-       //Deck construnctor that creates 52 card objects and shuffles them all
+       /**
+       Instantiates all 52 cards, with their names and point values
+       Adds each card to the deck and then shuffles the whole thing
+       **/
        public Deck(){
               cardDeck = new Stack<>();
               
@@ -93,7 +91,10 @@ public class Deck{
               
        }
 
-       //polls first card in stack
+       /**
+       pops the top card
+       @return popped card
+       **/
        public Card getCard(){
               return cardDeck.pop();
        }
