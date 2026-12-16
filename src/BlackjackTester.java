@@ -1,11 +1,26 @@
 public class BlackjackTester {
 
+    static int testsPassed = 0;
+    static int totalTests = 0;
+
+    /**
+     * Runs an individual test and reports whether it passed.
+     */
+    public static void test(String testName, boolean condition) {
+        totalTests++;
+
+        if (condition) {
+            testsPassed++;
+            System.out.println("PASS: " + testName);
+        } else {
+            System.out.println("FAIL: " + testName);
+        }
+    }
+
     public static void main(String[] args) {
 
-        int testsPassed = 0;
-        int totalTests = 0;
-
         System.out.println("========== BLACKJACK TESTER ==========");
+
 
         // ==========================================
         // CARD TESTS
@@ -15,31 +30,17 @@ public class BlackjackTester {
 
         Card card1 = new Card("King", 12);
 
-        totalTests++;
-        assert card1.getName().equals("King");
-        testsPassed++;
-        System.out.println("PASS: Card name");
+        test("Card name", card1.getName().equals("King"));
 
-        totalTests++;
-        assert card1.getPoints() == 12;
-        testsPassed++;
-        System.out.println("PASS: Card points");
+        test("Card points", card1.getPoints() == 12);
 
-        // Test a card with zero points
         Card card2 = new Card("Test", 0);
 
-        totalTests++;
-        assert card2.getPoints() == 0;
-        testsPassed++;
-        System.out.println("PASS: Card with zero points");
+        test("Card with zero points", card2.getPoints() == 0);
 
-        // Test a card with negative points
         Card card3 = new Card("Test", -5);
 
-        totalTests++;
-        assert card3.getPoints() == -5;
-        testsPassed++;
-        System.out.println("PASS: Card with negative points");
+        test("Card with negative points", card3.getPoints() == -5);
 
 
         // ==========================================
@@ -50,33 +51,36 @@ public class BlackjackTester {
 
         Deck deck = new Deck();
 
-        // Test that the deck contains 52 cards
-        totalTests++;
-
         Card[] drawnCards = new Card[52];
 
-        for (int i = 0; i < 52; i++) {
-            drawnCards[i] = deck.getCard();
+        boolean allCardsDrawn = true;
+
+        try {
+            for (int i = 0; i < 52; i++) {
+                drawnCards[i] = deck.getCard();
+            }
+        } catch (Exception e) {
+            allCardsDrawn = false;
         }
 
-        testsPassed++;
-        System.out.println("PASS: Successfully drew all 52 cards");
+        test("Successfully draws all 52 cards", allCardsDrawn);
 
-        // Check that the deck contains all expected card names
+        // Check that all card types are present
+
         String[] names = {
-            "King", "Queen", "Jack", "Ten", "Nine",
-            "Eight", "Seven", "Six", "Five", "Four",
-            "Three", "Two", "One", "Ace"
+                "King", "Queen", "Jack", "Ten", "Nine",
+                "Eight", "Seven", "Six", "Five", "Four",
+                "Three", "Two", "Ace"
         };
 
-        totalTests++;
         boolean allNamesPresent = true;
 
         for (String name : names) {
+
             boolean found = false;
 
             for (Card card : drawnCards) {
-                if (card.getName().equals(name)) {
+                if (card != null && card.getName().equals(name)) {
                     found = true;
                     break;
                 }
@@ -87,19 +91,19 @@ public class BlackjackTester {
             }
         }
 
-        assert allNamesPresent;
-        testsPassed++;
-        System.out.println("PASS: All card types are present");
+        test("All card types are present", allNamesPresent);
 
-        // Check the number of each card type
-        totalTests++;
+
+        // Check that there are four copies of each card
+
         boolean correctCounts = true;
 
         for (String name : names) {
+
             int count = 0;
 
             for (Card card : drawnCards) {
-                if (card.getName().equals(name)) {
+                if (card != null && card.getName().equals(name)) {
                     count++;
                 }
             }
@@ -109,20 +113,20 @@ public class BlackjackTester {
             }
         }
 
-        assert correctCounts;
-        testsPassed++;
-        System.out.println("PASS: Four copies of each card");
+        test("Four copies of each card", correctCounts);
 
-        // Check that no cards remain
-        totalTests++;
+
+        // Test empty deck
+
+        boolean emptyDeckThrowsException = false;
 
         try {
             deck.getCard();
-            assert false : "Deck should be empty";
         } catch (java.util.EmptyStackException e) {
-            testsPassed++;
-            System.out.println("PASS: Empty deck edge case");
+            emptyDeckThrowsException = true;
         }
+
+        test("Empty deck throws exception", emptyDeckThrowsException);
 
 
         // ==========================================
@@ -133,63 +137,52 @@ public class BlackjackTester {
 
         Player player = new Player();
 
-        // Test an empty player's point total
-        totalTests++;
-        assert player.pointTotalPlayer() == 0;
-        testsPassed++;
-        System.out.println("PASS: Empty player's point total");
+        test("Empty player's point total is zero",
+                player.pointTotalPlayer() == 0);
 
-        // Test an empty player's ace check
-        totalTests++;
-        assert !player.aceCheck();
-        testsPassed++;
-        System.out.println("PASS: Empty player's ace check");
+        test("Empty player does not have an ace",
+                !player.aceCheck());
 
-        // Create a deck for player testing
+
+        // Test hitting
+
         Deck playerDeck = new Deck();
 
         player.hit(playerDeck);
 
-        // Test that hitting adds a card
-        totalTests++;
-        assert player.pointTotalPlayer() > 0;
-        testsPassed++;
-        System.out.println("PASS: Player hit adds a card");
+        test("Player hit adds a card",
+                player.pointTotalPlayer() > 0);
 
-        // Test that player total is consistent
-        totalTests++;
+
+        // Test valid point total
+
         int firstTotal = player.pointTotalPlayer();
 
-        assert firstTotal >= 1 && firstTotal <= 12;
-        testsPassed++;
-        System.out.println("PASS: Player point total is valid");
+        test("Player point total is valid",
+                firstTotal >= 1 && firstTotal <= 12);
+
 
         // Test multiple hits
+
         player.hit(playerDeck);
         player.hit(playerDeck);
 
-        totalTests++;
-        assert player.pointTotalPlayer() >= 3;
-        testsPassed++;
-        System.out.println("PASS: Multiple player hits");
+        test("Multiple player hits",
+                player.pointTotalPlayer() >= 3);
 
-        // Test that the player's total can exceed 21
-        // Use a separate deck-independent test through the real deck
+
+        // Test that player can exceed 21
+
         Player bustPlayer = new Player();
 
         Deck bustDeck = new Deck();
 
-        int bustTotal = 0;
-
-        while (bustTotal <= 21) {
+        while (bustPlayer.pointTotalPlayer() <= 21) {
             bustPlayer.hit(bustDeck);
-            bustTotal = bustPlayer.pointTotalPlayer();
         }
 
-        totalTests++;
-        assert bustPlayer.pointTotalPlayer() > 21;
-        testsPassed++;
-        System.out.println("PASS: Player can exceed 21");
+        test("Player can exceed 21",
+                bustPlayer.pointTotalPlayer() > 21);
 
 
         // ==========================================
@@ -200,59 +193,63 @@ public class BlackjackTester {
 
         Dealer dealer = new Dealer();
 
-        // Test an empty dealer's point total
-        totalTests++;
-        assert dealer.getFinalCount() == 0;
-        testsPassed++;
-        System.out.println("PASS: Empty dealer point total");
+        test("Empty dealer point total is zero",
+                dealer.getFinalCount() == 0);
 
-        // Test that dealer initially has no second card
-        totalTests++;
+
+        // Test accessing second card when none exist
+
+        boolean secondCardException = false;
 
         try {
             dealer.getSecondCard();
-            assert false : "Dealer should not have a second card";
         } catch (IndexOutOfBoundsException e) {
-            testsPassed++;
-            System.out.println("PASS: Dealer second-card edge case");
+            secondCardException = true;
         }
 
+        test("Missing second card throws exception",
+                secondCardException);
+
+
         // Test dealer hitting
+
         Deck dealerDeck = new Deck();
 
         dealer.dealerHit(dealerDeck);
 
-        totalTests++;
-        assert dealer.getFinalCount() > 0;
-        testsPassed++;
-        System.out.println("PASS: Dealer hit adds a card");
+        test("Dealer hit adds a card",
+                dealer.getFinalCount() > 0);
 
-        // Test dealer's second card
+
+        // Test second card retrieval
+
         dealer.dealerHit(dealerDeck);
 
-        totalTests++;
-        assert dealer.getSecondCard() != null;
-        testsPassed++;
-        System.out.println("PASS: Dealer second card retrieval");
+        test("Dealer second card retrieval",
+                dealer.getSecondCard() != null);
 
-        // Test that dealer continues hitting below 17
+
+        // Test dealer hitting until 17
+
         while (dealer.getFinalCount() < 17) {
             dealer.dealerHit(dealerDeck);
         }
 
-        totalTests++;
-        assert dealer.getFinalCount() >= 17;
-        testsPassed++;
-        System.out.println("PASS: Dealer hits until at least 17");
+        test("Dealer hits until at least 17",
+                dealer.getFinalCount() >= 17);
 
-        // Test that dealer stays at 17 or above
+
+        // Test dealer staying at 17 or above
+
         int dealerTotal = dealer.getFinalCount();
 
-        totalTests++;
-        assert !dealer.dealerHit(dealerDeck);
-        assert dealer.getFinalCount() == dealerTotal;
-        testsPassed++;
-        System.out.println("PASS: Dealer stays at 17 or above");
+        boolean dealerStayed = !dealer.dealerHit(dealerDeck);
+
+        test("Dealer stays at 17 or above",
+                dealerStayed);
+
+        test("Dealer total does not change when staying",
+                dealer.getFinalCount() == dealerTotal);
 
 
         // ==========================================
@@ -260,13 +257,20 @@ public class BlackjackTester {
         // ==========================================
 
         System.out.println("\n========== TEST RESULTS ==========");
+
         System.out.println("Tests passed: " + testsPassed);
+        System.out.println("Tests failed: " + (totalTests - testsPassed));
         System.out.println("Total tests: " + totalTests);
 
+        double percentage = (double) testsPassed / totalTests * 100;
+
+        System.out.printf("Success rate: %.2f%%\n", percentage);
+
         if (testsPassed == totalTests) {
-            System.out.println("ALL TESTS PASSED!");
+            System.out.println("\nALL TESTS PASSED!");
         } else {
-            System.out.println("SOME TESTS FAILED!");
+            System.out.println("\nSOME TESTS FAILED!");
+            System.out.println("Review the FAIL messages above.");
         }
     }
 }

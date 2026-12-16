@@ -77,11 +77,6 @@ public class Deck{
               cardDeck.push(new Card("Two", 2));
               cardDeck.push(new Card("Two", 2));
 
-              cardDeck.push(new Card("One", 1));
-              cardDeck.push(new Card("One", 1));
-              cardDeck.push(new Card("One", 1));
-              cardDeck.push(new Card("One", 1));
-
               cardDeck.push(new Card("Ace", 11));
               cardDeck.push(new Card("Ace", 11));
               cardDeck.push(new Card("Ace", 11));
