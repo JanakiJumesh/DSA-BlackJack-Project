@@ -14,12 +14,14 @@ public class Game
 {
     public static void main(String[] args)
     {
+        //instantiate initial game set up
         Scanner scanner = new Scanner(System.in);
         Dealer yourDealer = new Dealer();
         Player player = new Player();
 
         Deck gameDeck = new Deck();
 
+        //deal cards
         yourDealer.dealerHit(gameDeck);
         yourDealer.dealerHit(gameDeck);
         player.hit(gameDeck);
@@ -27,10 +29,12 @@ public class Game
 
         String dealerSecondCard = yourDealer.getSecondCard();
 
+        //reveal cards
         System.out.println("Welcome to Blackjack!");
         System.out.println("Your first 2 cards have been dealt. You have " + player.pointTotalPlayer() + " points.");
         System.out.println("Dealer second card is " + dealerSecondCard);
 
+        //act according to choices
         Boolean gamePlay = true;
         while(gamePlay)
         {
@@ -69,6 +73,7 @@ public class Game
             }
         }
 
+        //handle ace
         int playerPoints = player.pointTotalPlayer();
         if (player.aceCheck()){
             System.out.println("You have an ace! Would you like it to count as 1 or 11?");
@@ -78,6 +83,7 @@ public class Game
             }
         }
 
+        //print final result
         if(playerPoints <= 21 && ((playerPoints >= yourDealer.getFinalCount()) || yourDealer.getFinalCount() > 21))
         {
             System.out.println("YOU WIN!!");
