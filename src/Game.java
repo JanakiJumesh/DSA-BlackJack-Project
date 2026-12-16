@@ -1,11 +1,13 @@
 import java.util.Scanner;
 
-/** Public class Game():
-Scanner
-in blackjack, the order is specific: card dealt to player, card dealt to dealer, card dealt to player, card dealt to dealer
-call getSecondCard()
-call hit() / stay() whenever player wishes so
-  */
+/** 
+Public class Game():
+Initalizes: scanner, dealer, player, and deck
+This is the main class that allows the user to input 'hit' or 'stay' and acts accordingly
+- if 'hit' is chosen it must keep adding cards till you cross 21
+- if 'stay' is chosen the game ends and whoever is closer to 21 points will win
+It must also adjust point value according to aces
+ **/
 
 
 public class Game
