@@ -34,11 +34,17 @@ public class Game
         {
             if(player.pointTotalPlayer() == 21)
             {
+                while (yourDealer.getFinalCount() < 17){
+                    yourDealer.dealerHit(gameDeck);
+                }
                 System.out.println("You are exactly 21 points!");
                 break;
             }
             if(player.pointTotalPlayer() > 21)
             {
+                while (yourDealer.getFinalCount() < 17){
+                    yourDealer.dealerHit(gameDeck);
+                }
                 System.out.println("Your points have crossed 21.");
                 break;
             }
