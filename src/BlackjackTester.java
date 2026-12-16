@@ -1,10 +1,24 @@
+/**
+ * BlackjackTester tests the core functionality and edge cases
+ * of the Blackjack program.
+ * Tests the Card, Deck, Player, and Dealer classes.
+ * All tests run automatically without requiring user input.
+ * Each test reports whether it passed or failed, and the
+ * program displays a final summary of the test results.
+ * @author
+ */
 public class BlackjackTester {
 
+    /** Tracks the number of tests that passed. */
     static int testsPassed = 0;
+
+    /** Tracks the total number of tests performed. */
     static int totalTests = 0;
 
     /**
      * Runs an individual test and reports whether it passed.
+     * @param testName the name or description of the test
+     * @param condition the boolean condition that determines whether the test passes or fails
      */
     public static void test(String testName, boolean condition) {
         totalTests++;
@@ -17,6 +31,20 @@ public class BlackjackTester {
         }
     }
 
+    /**
+     * Main method that automatically runs all Blackjack tests.
+     *
+     * Tests include:
+     * - Card construction and accessor methods
+     * - Deck size, card types, and card quantities
+     * - Player point totals, hitting, and busting
+     * - Dealer point totals, hitting, and staying
+     *
+     * Prints a final summary showing the number of tests
+     * passed, failed, and the overall success rate.
+     *
+     * @param args command-line arguments (not used)
+     */
     public static void main(String[] args) {
 
         System.out.println("========== BLACKJACK TESTER ==========");
@@ -68,9 +96,9 @@ public class BlackjackTester {
         // Check that all card types are present
 
         String[] names = {
-                "King", "Queen", "Jack", "Ten", "Nine",
-                "Eight", "Seven", "Six", "Five", "Four",
-                "Three", "Two", "Ace"
+            "King", "Queen", "Jack", "Ten", "Nine",
+            "Eight", "Seven", "Six", "Five", "Four",
+            "Three", "Two", "Ace"
         };
 
         boolean allNamesPresent = true;
@@ -138,10 +166,10 @@ public class BlackjackTester {
         Player player = new Player();
 
         test("Empty player's point total is zero",
-                player.pointTotalPlayer() == 0);
+             player.pointTotalPlayer() == 0);
 
         test("Empty player does not have an ace",
-                !player.aceCheck());
+             !player.aceCheck());
 
 
         // Test hitting
@@ -151,7 +179,7 @@ public class BlackjackTester {
         player.hit(playerDeck);
 
         test("Player hit adds a card",
-                player.pointTotalPlayer() > 0);
+             player.pointTotalPlayer() > 0);
 
 
         // Test valid point total
@@ -159,7 +187,7 @@ public class BlackjackTester {
         int firstTotal = player.pointTotalPlayer();
 
         test("Player point total is valid",
-                firstTotal >= 1 && firstTotal <= 12);
+             firstTotal >= 1 && firstTotal <= 12);
 
 
         // Test multiple hits
@@ -168,7 +196,7 @@ public class BlackjackTester {
         player.hit(playerDeck);
 
         test("Multiple player hits",
-                player.pointTotalPlayer() >= 3);
+             player.pointTotalPlayer() >= 3);
 
 
         // Test that player can exceed 21
@@ -182,7 +210,7 @@ public class BlackjackTester {
         }
 
         test("Player can exceed 21",
-                bustPlayer.pointTotalPlayer() > 21);
+             bustPlayer.pointTotalPlayer() > 21);
 
 
         // ==========================================
@@ -194,7 +222,7 @@ public class BlackjackTester {
         Dealer dealer = new Dealer();
 
         test("Empty dealer point total is zero",
-                dealer.getFinalCount() == 0);
+             dealer.getFinalCount() == 0);
 
 
         // Test accessing second card when none exist
@@ -208,7 +236,7 @@ public class BlackjackTester {
         }
 
         test("Missing second card throws exception",
-                secondCardException);
+             secondCardException);
 
 
         // Test dealer hitting
@@ -218,7 +246,7 @@ public class BlackjackTester {
         dealer.dealerHit(dealerDeck);
 
         test("Dealer hit adds a card",
-                dealer.getFinalCount() > 0);
+             dealer.getFinalCount() > 0);
 
 
         // Test second card retrieval
@@ -226,7 +254,7 @@ public class BlackjackTester {
         dealer.dealerHit(dealerDeck);
 
         test("Dealer second card retrieval",
-                dealer.getSecondCard() != null);
+             dealer.getSecondCard() != null);
 
 
         // Test dealer hitting until 17
@@ -236,7 +264,7 @@ public class BlackjackTester {
         }
 
         test("Dealer hits until at least 17",
-                dealer.getFinalCount() >= 17);
+             dealer.getFinalCount() >= 17);
 
 
         // Test dealer staying at 17 or above
@@ -246,10 +274,10 @@ public class BlackjackTester {
         boolean dealerStayed = !dealer.dealerHit(dealerDeck);
 
         test("Dealer stays at 17 or above",
-                dealerStayed);
+             dealerStayed);
 
         test("Dealer total does not change when staying",
-                dealer.getFinalCount() == dealerTotal);
+             dealer.getFinalCount() == dealerTotal);
 
 
         // ==========================================
